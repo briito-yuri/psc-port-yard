@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSC Porto — Acesso Operacional</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/maritime.css" />
+</head>
+<body class="no-sidebar">
+  <div id="login-demo-banner"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main class="login-shell">
+    <!-- Coluna Esquerda: SOMENTE Login (Matrícula/E-mail, Senha e Botão Entrar no Sistema) -->
+    <section class="login-left">
+      <div class="login-brand-row">
+        <div class="brand-icon-box lg" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5"/>
+            <line x1="12" y1="7.5" x2="12" y2="21"/>
+            <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+            <line x1="9" y1="10" x2="15" y2="10"/>
+          </svg>
+        </div>
+        <div>
+          <strong>PSC Porto</strong>
+          <span>Mesa de Estiva · Web</span>
+        </div>
+      </div>
+
+      <div class="login-form-wrap">
+        <div class="login-eyebrow">ACESSO OPERACIONAL · TERMINAL PSC</div>
+        <h1 class="login-title">Entrar no sistema</h1>
+        <p class="login-desc">Autentique-se com sua matrícula portuária ou e-mail corporativo cadastrado em <strong>Usuarios.xlsx</strong>.</p>
+
+        <form id="form-login" class="form-stack">
+          <div class="form-field">
+            <label class="form-label" for="login-usuario">Matrícula ou E-mail</label>
+            <input id="login-usuario" class="form-input" type="text" required autocomplete="username"
+                   value="operador.estiva@pscporto.com.br" placeholder="operador.estiva@pscporto.com.br ou PSC-001" />
+          </div>
+
+          <div class="form-field">
+            <div class="form-field-head">
+              <label class="form-label" for="login-senha">Senha</label>
+              <button type="button" class="btn-link-inline" id="btn-forgot-hint" style="text-decoration:none;font-weight:500">Esqueci minha senha</button>
+            </div>
+            <div class="input-with-action">
+              <input id="login-senha" class="form-input" type="password" required autocomplete="current-password"
+                     value="porto2026" placeholder="Digite sua senha operacional" />
+              <button type="button" class="input-action-btn" id="btn-toggle-pass">Mostrar</button>
+            </div>
+          </div>
+
+          <div id="login-error" class="inline-alert error hidden"></div>
+
+          <button type="submit" class="btn btn-dark btn-lg btn-block" id="btn-submit-login">
+            Entrar no Sistema
+          </button>
+
+          <div class="login-hint-box" id="login-xlsx-status">
+            <strong>Credencial padrão (<code>Usuarios.xlsx</code>):</strong>
+            <code>operador.estiva@pscporto.com.br</code> (ou <code>PSC-001</code>) · Senha: <code>porto2026</code>
+          </div>
+        </form>
+      </div>
+
+      <div class="login-footer-note">
+        AuditoriaPorto ativa · Turno e permissões carregados de Usuarios.xlsx · Regra legal de 90%
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Prévia do Navio na Doca com Água e Espuma -->
+    <section class="login-right">
+      <div>
+        <span class="pill pill-round" style="background:var(--bg-page)">
+          <span class="dot dot-sm dot-green"></span>
+          <span>SISTEMA OPERANDO · MARGEM 90% ATIVA</span>
+        </span>
+      </div>
+
+      <h2 class="login-right-headline">Controle visual de convés,<br />contêineres e margem legal.</h2>
+      <p class="login-right-sub">Acompanhe navios atracados na doca, personalize cascos navais e contêineres e opere transbordos com guindaste em tempo real.</p>
+
+      <div class="login-preview-card">
+        <div class="login-preview-head">
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <span class="dot dot-md" style="background:#1E3A5F"></span>
+            <span>BERÇO 01 · NAV-1 · NAVIO AZUL</span>
+          </span>
+          <span class="text-sage">800,00 / 900,00 t (88,9%)</span>
+        </div>
+        <div class="login-preview-body" id="login-ship-preview"></div>
+      </div>
+
+      <div class="login-kpi-row">
+        <div class="login-kpi-card">
+          <div class="kpi-label">MARGEM LEGAL</div>
+          <div class="kpi-val text-danger">90,0% máx.</div>
+          <div class="kpi-sub">Validação automática por navio</div>
+        </div>
+        <div class="login-kpi-card">
+          <div class="kpi-label">PERSISTÊNCIA .XLSX</div>
+          <div class="kpi-val">AES-256</div>
+          <div class="kpi-sub">Destravada após login</div>
+        </div>
+        <div class="login-kpi-card">
+          <div class="kpi-label">COTAÇÕES API</div>
+          <div class="kpi-val text-slate-blue">R$/t &amp; R$/kg</div>
+          <div class="kpi-sub">Somente cargas cadastradas</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/pages/login.js"></script>
+</body>
+</html>

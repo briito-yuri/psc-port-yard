@@ -1,0 +1,2032 @@
+/* ==================== LOGIN (TELA 00) ==================== */
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 620px) 1fr;
+  background: var(--bg-page);
+}
+
+.login-left {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  padding: 44px clamp(28px, 6vw, 92px) 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.login-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand-row strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.login-brand-row span {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.login-form-wrap {
+  max-width: 428px;
+  width: 100%;
+}
+
+.login-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--slate-blue);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.login-title {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+.login-desc {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.auth-mode-tabs {
+  display: inline-flex;
+  background: var(--bg-switcher);
+  padding: 2px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.auth-mode-tab {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.auth-mode-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--text-ink);
+}
+
+.login-hint-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.login-hint-box code {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.login-footer-note {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.login-right {
+  background: var(--bg-page);
+  padding: 44px clamp(28px, 4.5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.login-right-headline {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.24;
+  max-width: 660px;
+}
+
+.login-right-sub {
+  margin: -10px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+
+.login-preview-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 720px;
+  box-shadow: var(--shadow-xs);
+}
+
+.login-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.login-preview-body {
+  padding: 16px 18px 18px;
+}
+
+.login-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 720px;
+}
+
+.login-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==================== NAVIO NA DOCA & CONTÊINERES (TELAS 01–08) ==================== */
+
+.berth-svg-wrap {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.berth-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  shape-rendering: geometricPrecision;
+}
+
+/* ==================== ANIMAÇÕES MARÍTIMAS NATURAIS 60FPS (PORTO ABRIGADO) ==================== */
+
+.ship-settle-layer {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.ship-hull-animated {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: ship-wave-bob 7.2s linear infinite;
+}
+
+.ship-receiving-cargo .ship-settle-layer {
+  animation: ship-cargo-settle 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.water-foam-animated {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: water-foam-pulse 7.2s ease-in-out infinite;
+}
+
+.water-wavelets-a {
+  will-change: transform, opacity;
+  animation: wavelet-drift 9.5s ease-in-out infinite;
+}
+
+.water-wavelets-b {
+  will-change: transform, opacity;
+  animation: wavelet-drift 12s ease-in-out -4.8s infinite;
+}
+
+.deck-slot-preview {
+  animation: slot-preview-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ship-wave-bob {
+  0%     { transform: translate(0.35px, 0px) rotate(0deg); }
+  12.5%  { transform: translate(0.25px, -0.78px) rotate(0.11deg); }
+  25%    { transform: translate(0px, -1.1px) rotate(0.16deg); }
+  37.5%  { transform: translate(-0.25px, -0.78px) rotate(0.11deg); }
+  50%    { transform: translate(-0.35px, 0px) rotate(0deg); }
+  62.5%  { transform: translate(-0.25px, 0.78px) rotate(-0.11deg); }
+  75%    { transform: translate(0px, 1.1px) rotate(-0.16deg); }
+  87.5%  { transform: translate(0.25px, 0.78px) rotate(-0.11deg); }
+  100%   { transform: translate(0.35px, 0px) rotate(0deg); }
+}
+
+@keyframes ship-cargo-settle {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(2.6px) scale(0.998, 0.995); }
+  70% { transform: translateY(-0.8px) scale(1.001, 1.001); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes water-foam-pulse {
+  0%, 100% { opacity: 0.58; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.005); }
+}
+
+@keyframes wavelet-drift {
+  0%, 100% { transform: translateX(-3px); opacity: 0.75; }
+  50% { transform: translateX(3px); opacity: 0.95; }
+}
+
+@keyframes slot-preview-pulse {
+  0%, 100% { opacity: 0.76; }
+  50% { opacity: 0.96; }
+}
+
+.deck-container-clickable {
+  cursor: pointer;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+.deck-container-clickable:hover {
+  opacity: 0.92;
+  filter: brightness(1.12);
+}
+
+/* Card de Navio na Tela Principal (01) */
+.fleet-ship-card {
+  display: grid;
+  grid-template-columns: 1fr 296px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.fleet-ship-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+.fleet-ship-left {
+  padding: 16px 18px 18px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fleet-ship-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fleet-ship-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.fleet-ship-title-row h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fleet-ship-metrics {
+  text-align: right;
+}
+
+.fleet-ship-metrics .m-ton {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fleet-ship-metrics .m-free {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+.fleet-ship-right {
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-surface);
+}
+
+.hold-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hold-head .hold-val {
+  font-size: 12.5px;
+  color: var(--slate-blue);
+  font-weight: 700;
+}
+
+.hold-cargo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.hold-cargo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.hold-cargo-row strong {
+  color: var(--text-primary);
+}
+
+.hold-cargo-row span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hold-cargo-featured {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.hold-cargo-featured-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.hold-cargo-featured-info span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hold-eligible-box {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hold-eligible-ids {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+.hold-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hold-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.berth-open-banner {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.berth-open-banner .bo-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.berth-open-banner .bo-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+/* ==================== CONVÉS & DOCA DE ESPERA (TELA 02) ==================== */
+
+.conves-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.conves-kpi-inline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+.conves-kpi-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.conves-kpi-cell + .conves-kpi-cell {
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+
+.conves-kpi-cell .ck-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.conves-kpi-cell .ck-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.preview-bar {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.preview-bar.approved {
+  background: var(--sage-soft);
+  border: 1px solid var(--sage-border);
+}
+
+.preview-bar.blocked {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+}
+
+.preview-bar.neutral {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.preview-bar-text strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.preview-bar-text span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--sage-text);
+  margin-top: 2px;
+}
+
+.preview-bar.blocked .preview-bar-text span {
+  color: var(--danger-dark);
+}
+
+.bottom-dock-section {
+  margin: 22px -32px -36px;
+  padding: 18px 32px 28px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+}
+
+.bottom-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.dock-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 14px;
+}
+
+.dock-cargo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.dock-cargo-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+}
+
+.dock-cargo-card.selected {
+  border: 2px solid var(--text-ink);
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.10);
+}
+
+.dock-cargo-card.blocked-card {
+  opacity: 0.85;
+}
+
+.dock-card-meta strong {
+  display: block;
+  font-size: 13px;
+}
+
+.dock-card-meta .dc-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.dock-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.onboard-strip {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.onboard-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+/* ==================== TRANSBORDO COM GUINDASTE (TELA 03) ==================== */
+
+.transbordo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: start;
+}
+
+.crane-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.15fr) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.crane-sway-load {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: crane-sway 3.2s ease-in-out infinite;
+}
+
+.crane-sway-load.is-settling {
+  animation: none;
+  transform: rotate(0deg);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes crane-sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+.crane-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crane-info-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--warning);
+}
+
+.crane-info-route {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.crane-info-calc {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.crane-info-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.inverse-warn-box {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inverse-warn-box strong {
+  display: block;
+  font-size: 13px;
+  color: var(--danger-dark);
+}
+
+.inverse-warn-box span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--danger-dark);
+  margin-top: 2px;
+}
+
+/* ==================== PÁTIO DE CARGAS — V10 TABELA RESUMO + CARDS LIMPOS (TELA 04) ==================== */
+
+.patio-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.patio-summary-cell {
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.patio-summary-cell + .patio-summary-cell {
+  border-left: 1px solid var(--border);
+}
+
+.patio-summary-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.patio-summary-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.patio-summary-value.is-slate-blue {
+  color: var(--slate-blue);
+}
+
+.patio-summary-value.is-danger {
+  color: var(--danger-dark);
+}
+
+.yard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.yard-card {
+  display: grid;
+  grid-template-columns: 184px minmax(220px, 1.35fr) 210px 220px;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.yard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+.yard-card.imo-card {
+  border-color: var(--danger-border);
+}
+
+.yard-card-info h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.yard-card-sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.yard-card-sub.imo {
+  color: var(--danger-dark);
+  font-weight: 600;
+}
+
+.yard-elig-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.yard-val-col {
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+
+.yard-val-col .yv-amt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--slate-blue);
+  margin-top: 4px;
+}
+
+.yard-val-col .yv-rate {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.yard-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yard-actions-sub {
+  display: flex;
+  gap: 8px;
+}
+
+.yard-actions-sub > * {
+  flex: 1;
+}
+
+/* ==================== CADASTRO & PERSONALIZAÇÃO (TELAS 05–08) ==================== */
+
+.split-2col {
+  display: grid;
+  grid-template-columns: minmax(340px, 490px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.split-2col-equal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel-pad {
+  padding: 22px 24px;
+}
+
+.container-stage-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 34px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-deck-demo {
+  background: var(--deck-bg);
+  border: 1.5px solid #0F2138;
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ==================== AUDITORIA & DESPACHO (TELA 09) ==================== */
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dispatch-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.dispatch-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+/* ==================== DASHBOARD FINANCEIRO & CARGAS — V10 MONOCROMÁTICO + SÁLVIA/ARDÓSIA ==================== */
+
+.dash-timestamp {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-action-btn {
+  height: 36px;
+  padding: 0 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* 4 KPIs Principais Limpos */
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dash-kpi-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.dash-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+.dash-kpi-card .dk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dash-kpi-card .dk-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dash-kpi-card .dk-marker {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-ink);
+  opacity: 0.3;
+  flex-shrink: 0;
+}
+
+.dash-kpi-card .dk-marker.marker-slate {
+  background: var(--slate-blue);
+  opacity: 0.9;
+}
+
+.dash-kpi-card .dk-marker.marker-sage {
+  background: var(--sage);
+  opacity: 0.9;
+}
+
+.dash-kpi-card .dk-val {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-top: 10px;
+  word-break: break-word;
+}
+
+.dash-kpi-card .dk-val.is-slate-blue {
+  color: var(--slate-blue);
+}
+
+.dash-kpi-card .dk-val.is-sage {
+  color: var(--sage);
+}
+
+.dash-kpi-card .dk-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Corpo em 2 Zonas Amplas (Analítica Esquerda + Trilho de Escopo 400px Direita) */
+.dash-2zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+  align-items: start;
+}
+
+.dash-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Cards Analíticos Espaçosos */
+.dash-panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 15px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.dash-panel-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.dash-panel-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.dash-mono-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: #27272A;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-mono-pill.pill-sage {
+  background: var(--sage-soft);
+  border-color: var(--sage-border);
+  color: var(--sage-text);
+}
+
+/* Linha de 2 Gráficos lado a lado */
+.dash-charts-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dash-chart-card {
+  min-height: 316px;
+}
+
+.donut-wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 22px 22px;
+  align-items: center;
+}
+
+.donut-svg-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.donut-legend-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.donut-legend-name {
+  font-weight: 600;
+  color: var(--text-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donut-legend-pct {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.donut-legend-ton {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.donut-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.bar-chart-wrap {
+  flex: 1;
+  padding: 16px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.bar-chart-wrap svg,
+.donut-svg-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Card Tabela Detalhamento por Tipo de Carga */
+.dash-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dash-table thead th {
+  text-align: left;
+  padding: 13px 18px;
+  background: var(--bg-page);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.dash-table thead th.col-right {
+  text-align: right;
+}
+
+.dash-table tbody tr {
+  transition: background 0.12s ease;
+}
+
+.dash-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.dash-table tbody td {
+  height: 52px;
+  padding: 12px 18px;
+  font-size: 13.5px;
+  color: var(--text-ink);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.dash-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dash-table tbody td.col-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-table tbody td.col-val-bold {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--slate-blue);
+}
+
+.mat-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.mat-color-bar {
+  width: 4px;
+  height: 28px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.mat-name-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mat-name-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mat-progress-bg {
+  width: 132px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.mat-progress-fg {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.loc-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Card Cotações API · Apenas Materiais Cadastrados */
+.dash-quotes-body {
+  padding: 20px 22px 22px;
+}
+
+.dash-quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quote-card {
+  position: relative;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.quote-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+.quote-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 3px 3px 0;
+  background: var(--q-color, #334155);
+}
+
+.quote-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quote-card .qc-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quote-card .qc-prices {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-card .qc-ton {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--slate-blue);
+}
+
+.quote-card .qc-kg {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Coluna Direita — Trilho de Escopo (400px) */
+.dash-scope-rail {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.vessel-rail-top {
+  padding: 18px 20px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.vessel-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vessel-rail-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vessel-rail-hint {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Card Cais Fixo no Topo */
+.cais-pinned-zone {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.scope-card {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  display: block;
+}
+
+.scope-card:hover {
+  transform: translateY(-2px);
+  border-color: #A1A1AA;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+}
+
+.scope-card.cais-pinned {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.scope-card.cais-pinned:hover {
+  border-color: #71717A;
+}
+
+.scope-card.active {
+  border: 2px solid var(--text-ink);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.10);
+}
+
+.scope-card.cais-pinned.active {
+  background: var(--bg-surface);
+  border: 2px solid var(--text-ink);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.12);
+}
+
+.scope-card-stripe {
+  height: 4px;
+  width: 100%;
+}
+
+.scope-card-body {
+  padding: 15px 16px 16px;
+}
+
+.scope-card-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scope-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.scope-badge-fixed {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--text-ink);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scope-badge-berco {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scope-card-val {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--slate-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.scope-card.cais-pinned .scope-card-val {
+  font-size: 21px;
+  color: var(--text-primary);
+}
+
+.scope-card-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de Progresso de Ocupação do Navio no Trilho */
+.scope-progress-wrap {
+  margin-top: 10px;
+}
+
+.scope-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 5px;
+}
+
+.scope-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.scope-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+/* Tags Curtas (Cais) & Lista de Cargas a Bordo (Navios) */
+.scope-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.scope-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: #27272A;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.scope-card-items {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scope-card-cta {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-ink);
+  transition: transform 180ms ease-out;
+}
+
+.scope-card:hover .scope-card-cta {
+  transform: translateX(3px);
+}
+
+.vessel-rail-scroll-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vessel-rail-scroll {
+  padding: 4px 18px 18px;
+  overflow-y: auto;
+  max-height: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vessel-rail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vessel-rail-scroll::-webkit-scrollbar-track {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.vessel-rail-scroll::-webkit-scrollbar-thumb {
+  background: #A1A1AA;
+  border-radius: 3px;
+}
+
+.scope-card-add {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.scope-card-add:hover {
+  border-color: var(--text-ink);
+  background: var(--bg-surface);
+}
+
+/* ==================== APIS DE COTAÇÃO (TELA 11) ==================== */
+
+.apis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.api-provider-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.api-provider-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.07);
+  border-color: var(--border-strong);
+}
+
+.api-provider-card.active {
+  border: 1.5px solid var(--text-ink);
+}
+
+.api-provider-url {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--slate-blue);
+  word-break: break-all;
+  margin-top: 6px;
+}
+
+.api-provider-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.api-sync-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.api-map-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.api-map-card strong {
+  display: block;
+  font-size: 10.5px;
+}
+
+.api-map-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+/* ==================== RESPONSIVO MOBILE & TABLET (V3 — ZERO OVERFLOW HORIZONTAL) ==================== */
+
+@media (max-width: 1240px) {
+  .dash-2zone {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 20px;
+  }
+  .yard-card {
+    grid-template-columns: 160px 1fr;
+  }
+  .yard-val-col {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1120px) {
+  .dash-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-2zone {
+    grid-template-columns: 1fr;
+  }
+  .dash-scope-rail {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+  }
+  .vessel-rail-scroll {
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .login-left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 28px 20px 24px;
+    gap: 20px;
+  }
+  .login-form-wrap {
+    max-width: 100%;
+  }
+  .login-title {
+    font-size: 24px;
+  }
+  .login-right {
+    display: flex;
+    padding: 24px 20px 32px;
+    gap: 16px;
+  }
+  .login-right-headline {
+    font-size: 21px;
+  }
+  .login-preview-card {
+    max-width: 100%;
+  }
+  .login-preview-body {
+    padding: 12px;
+  }
+  .login-kpi-row {
+    max-width: 100%;
+  }
+
+  .fleet-ship-card,
+  .transbordo-grid,
+  .split-2col,
+  .split-2col-equal,
+  .audit-grid,
+  .apis-grid,
+  .crane-stage,
+  .dash-charts-row {
+    grid-template-columns: 1fr;
+  }
+  .dash-quotes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fleet-ship-left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 14px;
+  }
+  .fleet-ship-right {
+    padding: 14px;
+  }
+  .bottom-dock-section {
+    margin: 18px -14px -22px;
+    padding: 16px 14px;
+  }
+  .donut-wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 16px;
+  }
+  .donut-legend {
+    width: 100%;
+  }
+  .bar-chart-wrap svg,
+  .donut-svg-box svg {
+    width: 100%;
+    height: auto;
+  }
+  .yard-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+  .yard-val-col {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 12px;
+  }
+  .patio-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patio-summary-cell:nth-child(3) {
+    border-left: none;
+  }
+  .patio-summary-cell:nth-child(3),
+  .patio-summary-cell:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+  body.page-dashboard .page-main {
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom));
+  }
+  body.page-dashboard .page-title {
+    font-size: 21px;
+  }
+  body.page-dashboard .page-subtitle {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navio e contêineres CX-XXXX / C-1 permanecem legíveis e clicáveis com deslize horizontal suave */
+  .berth-svg-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .berth-svg-wrap svg {
+    min-width: 560px;
+    width: 100%;
+    height: auto;
+  }
+
+  .dash-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .dash-panel-card,
+  .dash-scope-rail,
+  .fleet-ship-card,
+  .yard-card,
+  .crane-stage {
+    max-width: 100%;
+  }
+
+  .conves-kpi-inline {
+    width: 100%;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+  .conves-kpi-cell + .conves-kpi-cell {
+    padding-left: 12px;
+  }
+  .dock-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .dash-kpi-grid,
+  .dash-quotes-grid,
+  .login-kpi-row {
+    grid-template-columns: 1fr;
+  }
+  .dash-kpi-card {
+    padding: 16px;
+  }
+  .dash-kpi-card .dk-val {
+    font-size: 22px;
+  }
+  .dash-panel-head {
+    padding: 14px 14px 12px;
+  }
+  .dash-quotes-body {
+    padding: 14px;
+  }
+  .dash-table thead th,
+  .dash-table tbody td {
+    padding: 10px 11px;
+  }
+  .patio-summary-cell {
+    padding: 12px 13px;
+  }
+  .patio-summary-value {
+    font-size: 15px;
+  }
+  .panel-pad {
+    padding: 16px;
+  }
+  .conves-kpi-inline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .conves-kpi-cell + .conves-kpi-cell {
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .mini-deck-demo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+  .hold-actions-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== ACESSIBILIDADE: MOVIMENTO REDUZIDO ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ship-hull-animated,
+  .ship-settle-layer,
+  .ship-receiving-cargo,
+  .ship-receiving-cargo .ship-settle-layer,
+  .water-foam-animated,
+  .water-wavelets-a,
+  .water-wavelets-b,
+  .crane-sway-load,
+  .deck-slot-preview {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dash-kpi-card:hover,
+  .fleet-ship-card:hover,
+  .dock-cargo-card:hover,
+  .yard-card:hover,
+  .scope-card:hover,
+  .quote-card:hover,
+  .api-provider-card:hover,
+  .dispatch-card:hover,
+  .scope-card:hover .scope-card-cta {
+    transform: none !important;
+  }
+}
