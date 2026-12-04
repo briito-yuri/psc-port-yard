@@ -4,6 +4,17 @@
 
 Eine lokale Java-Webanwendung für Hafenterminal-Abläufe, Frachtplatzverwaltung, Schiffsstauung, Schiff-zu-Schiff-Umschlag und Rohstoffbewertung. Entwickelt in reinem Java (OpenJDK 27) mit nativem HTML, CSS und ES-Modulen ohne externe Laufzeitabhängigkeiten: Betriebsdaten werden in AES-256-GCM-verschlüsselten `.xlsx`-Arbeitsmappen lokal gespeichert, und Rohstoffpreise werden bei Bedarf über öffentliche APIs abgerufen.
 
+## Vorschau
+
+![Hafenübersicht im PSC-System mit vertäuten SVG-Schiffen, Containern und 90-%-Sicherheitslinie](docs/images/dashboard.png)
+*Hafenübersicht mit SVG-Schiffen am Liegeplatz, 90-%-Sicherheitsgrenze, IMO-Gefahrgutkennzeichnung und API-Bewertung.*
+
+![Frachthof-Ansicht mit direkter 90-%-Freigabe- und Sperranzeige pro Schiff](docs/images/patio.png)
+*Frachthof mit unmittelbarer Prüfung pro Schiff (freigegeben oder durch die 90-%-Regel gesperrt) und Sammelverladung.*
+
+![Finanz- und Fracht-Dashboard mit Tonnage-Ringdiagramm und Rohstoff-Balkendiagramm](docs/images/financial-dashboard.png)
+*Finanz- und Volumen-Dashboard mit On-Demand-Rohstoffkursen, Tonnageverteilung und Bereichsfilter.*
+
 ## Warum ich dieses Projekt gebaut habe
 
 Dieses Projekt entstand aus meiner praktischen Erfahrung in der Betriebs- und Logistikanalyse (Fagundes / Grupo VTF). Im realen Frachtbetrieb darf ein Gewichtsfehler oder ein fehlerhafter Datensatz keine Verladung auf halbem Weg abbrechen — jeder Vorgang braucht eine präventive Prüfung, bevor Ladung an Bord geht, sowie volle Nachvollziehbarkeit aller Schritte. Ich habe PSC entwickelt, um diese betriebliche Disziplin direkt im Code umzusetzen: mit atomarer Prüfung der 90%-Kapazitätsgrenze bei Einzel- und Stapelverladungen, einem lückenlosen Prüfprotokoll für jede Freigabe, Blockierung und Rückbuchung sowie einer lokalen Anwendung, die ohne externe Infrastruktur läuft.

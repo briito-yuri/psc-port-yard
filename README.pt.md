@@ -4,6 +4,17 @@
 
 Aplicação web local em Java para operações de terminal portuário, controle de pátio de cargas, estiva de navios, transbordo entre embarcações e avaliação financeira de commodities. Construída em Java puro (OpenJDK 27) com HTML, CSS e ES Modules sem bibliotecas externas em tempo de execução, persiste os dados operacionais em planilhas `.xlsx` cifradas com AES-256-GCM diretamente em disco e busca cotações de mercado sob demanda em APIs públicas.
 
+## Prévia
+
+![Visão geral do PSC Porto com navios SVG atracados, contêineres e linha limite de 90%](docs/images/dashboard.png)
+*Visão geral do porto com navios SVG nos berços, indicador da margem legal de 90%, marcação de carga IMO e valoração via API.*
+
+![Pátio de cargas com selos em tempo real de aprovação e bloqueio pela regra de 90%](docs/images/patio.png)
+*Pátio de cargas com validação imediata por navio (aprovado ou bloqueado pela regra de 90%) e seleção de embarque em lote.*
+
+![Dashboard financeiro e de cargas com gráfico de rosca por tonelagem e barras por material](docs/images/financial-dashboard.png)
+*Dashboard financeiro e volumétrico combinando cotações sob demanda, participação por tonelagem e filtro por escopo.*
+
 ## Por que eu fiz este projeto
 
 Este projeto nasceu da minha vivência prática em análise operacional e logística (Fagundes / Grupo VTF). Na rotina real de movimentação de carga, um erro de peso ou cadastro não pode deixar um embarque pela metade — toda operação precisa de validação preventiva antes de a carga ir para o navio, além de rastreabilidade completa do que aconteceu e do porquê. Eu construí o PSC para levar essa disciplina operacional para o código: aplicando a regra dos 90% de capacidade segura de forma atômica em embarques unitários e em lote, mantendo histórico explícito de aprovações, bloqueios e estornos de descarga, e empacotando tudo como uma aplicação local autocontida que roda sem infraestrutura externa.

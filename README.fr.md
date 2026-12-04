@@ -4,6 +4,17 @@
 
 Application web locale en Java dédiée aux opérations de terminal portuaire, à la gestion de parc de marchandises, à l'arrimage de navires, au transbordement navire-à-navire et à l'évaluation financière des matières premières. Écrite en Java pur (OpenJDK 27) avec HTML, CSS et modules ES natifs sans aucune dépendance externe à l'exécution, elle stocke les données opérationnelles dans des classeurs `.xlsx` chiffrés en AES-256-GCM sur disque et récupère les cours du marché à la demande via des API publiques.
 
+## Aperçu
+
+![Vue générale du port PSC avec navires SVG à quai, conteneurs et limite de sécurité à 90 %](docs/images/dashboard.png)
+*Vue générale du port avec navires SVG à quai, limite réglementaire de 90 %, marqueurs de cargaison IMO et valorisation API.*
+
+![Parc à conteneurs avec badges temps réel d'approbation et de blocage à 90 % par navire](docs/images/patio.png)
+*Parc à conteneurs affichant la validation en direct par navire (approuvé ou bloqué par la règle des 90 %) et le chargement par lot.*
+
+![Tableau de bord financier et cargaisons avec graphique en anneau et barres de valorisation](docs/images/financial-dashboard.png)
+*Tableau de bord financier et volumétrique réunissant les cotations à la demande, la répartition en tonnes et le filtrage par périmètre.*
+
 ## Pourquoi j'ai construit ce projet
 
 Ce projet est né de mon expérience concrète en analyse opérationnelle et logistique (Fagundes / Grupo VTF). Dans des opérations réelles de fret, une erreur de poids ou de saisie ne peut pas laisser un embarquement à moitié terminé — chaque mouvement exige une validation préventive avant que la cargaison n'atteigne le navire, ainsi qu'une traçabilité complète de ce qui s'est passé. J'ai conçu PSC pour traduire cette discipline métier en code : appliquer la règle de sécurité des 90 % de capacité de façon atomique sur les chargements unitaires et par lots, conserver un journal explicite de chaque validation, blocage et annulation de déchargement, et tout livrer dans une application locale autonome sans infrastructure externe.

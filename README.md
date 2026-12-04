@@ -4,6 +4,17 @@
 
 A local Java web application for port terminal operations, cargo yard management, vessel stowage, ship-to-ship transshipment, and commodity valuation. Built with pure Java (OpenJDK 27) and vanilla HTML, CSS, and ES Modules with zero external runtime dependencies, it stores operational data in AES-256-GCM encrypted `.xlsx` workbooks directly on disk and fetches market commodity prices on demand from public APIs.
 
+## Preview
+
+![PSC Port Yard overview showing berthed SVG vessels, containers, and the 90% safety line](docs/images/dashboard.png)
+*Port overview with live SVG vessels at berths, 90% safe capacity margin indicator, IMO hazmat markers, and API valuation.*
+
+![Cargo yard view with live per-vessel 90% loading approval and block badges](docs/images/patio.png)
+*Cargo yard showing live per-vessel eligibility checks (approved vs. blocked by the 90% rule) and batch loading controls.*
+
+![Financial and cargo valuation dashboard with tonnage donut chart and commodity bar chart](docs/images/financial-dashboard.png)
+*Financial and volumetric dashboard combining on-demand commodity quotes, tonnage breakdown, and scope filtering.*
+
 ## Why I built this
 
 This project came out of my day-to-day experience in operational and logistics analysis (Fagundes / Grupo VTF). In real cargo operations, a weight mismatch or bad record cannot leave a loading sequence halfway through — every movement needs preventive validation before cargo ever touches the vessel, along with full traceability of what happened and why. I built PSC to translate that operational discipline into code: enforcing the 90% safe capacity rule atomically on single and batch loadings, keeping an explicit audit trail of every approval, block, and discharge reversal, and packaging everything as a self-contained local application that runs without external infrastructure.
