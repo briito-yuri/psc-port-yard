@@ -1,0 +1,8 @@
+{
+  "resumo": "Sistema em Java puro para gestão de pátio portuário, API REST nativa, planilhas OOXML e AES-GCM.",
+  "resumo_en": "Pure Java port-yard management system with native REST API, OOXML spreadsheets, and AES-GCM persistence.",
+  "resumo_de": "Reines Java-System zur Hafenterminal-Verwaltung mit nativer REST-API, OOXML-Export und AES-GCM.",
+  "resumo_fr": "Système en Java pur pour la gestion de terminal portuaire avec API REST native, OOXML et AES-GCM.",
+  "stack": ["Java", "REST API", "OOXML", "AES-GCM"],
+  "badge": "BACK-END"
+}
